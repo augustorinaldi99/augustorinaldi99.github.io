@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Augusto Rinaldi Davids — operaciones, automatización y sistemas internos.">
+  <meta name="theme-color" content="#F6F5F0">
+  <title>Augusto Rinaldi Davids — Operations & Systems</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
+  <div class="shell">
+    <header class="topbar">
+      <a href="#overview" class="brand" aria-label="Augusto Rinaldi Davids — Inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>AUGUSTO RINALDI <span class="brand-last">DAVIDS</span></span></a>
+      <div class="telemetry"><span class="led"></span><span>REMOTE READY</span><span class="telemetry-sep">/</span><span>BUE <time id="clock">--:--</time> GMT−3</span></div>
+      <div class="controls">
+        <button class="control" id="language" type="button" aria-label="Change language"><span id="language-label">ES <span class="muted">/ EN</span></span><kbd>L</kbd></button>
+        <button class="control" id="theme" type="button" aria-label="Cambiar tema"><span id="theme-label">LIGHT <span class="muted">/ DARK</span></span><kbd>D</kbd></button>
+        <button class="control help" id="colophon-open" type="button" aria-label="Cómo está construido este sitio">[ ? ]</button>
+      </div>
+    </header>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="#overview" data-tab="overview"><kbd>1</kbd><span data-i18n="navOverview">Inicio</span></a>
+      <a href="#projects" data-tab="projects"><kbd>2</kbd><span data-i18n="navProjects">Proyectos</span></a>
+      <a href="#experience" data-tab="experience"><kbd>3</kbd><span data-i18n="navExperience">Trayectoria</span></a>
+      <a href="#contact" data-tab="contact"><kbd>4</kbd><span data-i18n="navContact">Contacto</span></a>
+      <span class="nav-end">EST. / BUE</span>
+    </nav>
+    <main id="main" tabindex="-1">
+      <section class="view" id="overview" aria-labelledby="overview-title"></section>
+      <section class="view" id="projects" aria-labelledby="projects-title" hidden></section>
+      <section class="view" id="experience" aria-labelledby="experience-title" hidden></section>
+      <section class="view" id="contact" aria-labelledby="contact-title" hidden></section>
+    </main>
+    <footer class="footer"><span>© <span id="year"></span> AUGUSTO RINALDI DAVIDS</span><span data-i18n="footer">DISEÑADO COMO UN SISTEMA · BUENOS AIRES</span><span class="footer-dot" aria-hidden="true">● ● ●</span></footer>
+  </div>
+  <dialog id="colophon" aria-labelledby="colophon-title"><div class="dialog-head"><span class="eyebrow">SYSTEM / 00</span><button id="colophon-close" type="button" class="close" aria-label="Cerrar">×</button></div><div id="colophon-content"></div></dialog>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Este sitio necesita JavaScript para mostrar sus cuatro secciones. / This website needs JavaScript to display its four sections.</p></noscript>
+</body>
+</html>
