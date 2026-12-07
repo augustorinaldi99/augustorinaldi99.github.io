@@ -103,31 +103,12 @@ const save = (key,value) => { try { localStorage.setItem(key,value); } catch (_)
 const t = () => content[lang];
 const cv = () => `./assets/AUGUSTO_RINALDI_DAVIDS_CV_${lang === 'es' ? 'ESP' : 'ENG'}.pdf`;
 const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const topLine = (number, label, showMark = true) => `<div class="section-top"><span><span class="index">${number} /</span> ${label}</span>${showMark ? `<span>ARD / ${number}</span>` : ""}</div>`;
-const matrixMark = () => {
-  const glyphs = [
-    ['01110','10001','10001','11111','10001','10001','10001'],
-    ['11110','10001','10001','11110','10100','10010','10001'],
-    ['11110','10001','10001','10001','10001','10001','11110'],
-    ['00001','00010','00010','00100','01000','01000','10000'],
-    ['01110','10001','10011','10101','11001','10001','01110'],
-    ['00100','01100','00100','00100','00100','00100','01110']
-  ];
-  let dots = '';
-  for (let y = 0; y < 11; y++) {
-    for (let x = 0; x < 39; x++) {
-      const gx = x - 2, gy = y - 2, index = Math.floor(gx / 6), column = gx % 6;
-      const lit = gy >= 0 && gy < 7 && gx >= 0 && index < glyphs.length && column < 5 && glyphs[index][gy][column] === '1';
-      dots += '<circle cx="' + (x * 4 + 2) + '" cy="' + (y * 4 + 2) + '" r="' + (lit ? '1.4' : '.75') + '" opacity="' + (lit ? '.94' : '.14') + '"/>';
-    }
-  }
-  return '<div class="matrix" role="img" aria-label="ARD / 01"><svg viewBox="0 0 156 44" aria-hidden="true" focusable="false">' + dots + '</svg></div>';
-};
+const topLine = (number, label) => `<div class="section-top"><span><span class="index">${number} /</span> ${label}</span><span>ARD / ${number}</span></div>`;
 const tags = a => `<div class="tags">${a.map(x=>`<span class="tag">${escapeHTML(x)}</span>`).join('')}</div>`;
 const cvLink = () => `<a class="button" href="${cv()}" download>${t().download} <span aria-hidden="true">↓</span></a>`;
 const socials = () => `<a class="button link" href="https://github.com/augustorinaldi99" ${external}>GitHub ↗</a><a class="button link" href="https://www.linkedin.com/in/augustorinaldi" ${external}>LinkedIn ↗</a>`;
 
-function renderOverview(){ const d=t(); $('#overview').innerHTML=`<div class="hero">${topLine('01',d.labels[0],false)}<div class="hero-grid"><div><h1 id="overview-title">${d.heading}</h1><p>${d.lead}</p><div class="actions"><a class="button primary" href="#projects">${d.viewCases} <kbd>2</kbd></a>${cvLink()}${socials()}</div></div>${matrixMark()}</div></div><div class="metrics">${['−70–80%',d.years,d.citizenshipMetric].map((v,i)=>`<article class="metric"><div class="metric-label">${d.metricLabels[i]}</div><div class="metric-value">${v}</div><p>${d.metrics[i]}</p></article>`).join('')}</div><div class="overview-bottom"><span>${d.bottomLeft}</span><span>${d.bottomRight}</span></div>`; }
+function renderOverview(){ const d=t(); $('#overview').innerHTML=`<div class="hero">${topLine('01',d.labels[0])}<div class="hero-grid"><div><h1 id="overview-title">${d.heading}</h1><p>${d.lead}</p><div class="actions"><a class="button primary" href="#projects">${d.viewCases} <kbd>2</kbd></a>${cvLink()}${socials()}</div></div><div class="matrix" aria-hidden="true"></div></div></div><div class="metrics">${['−70–80%',d.years,d.citizenshipMetric].map((v,i)=>`<article class="metric"><div class="metric-label">${d.metricLabels[i]}</div><div class="metric-value">${v}</div><p>${d.metrics[i]}</p></article>`).join('')}</div><div class="overview-bottom"><span>${d.bottomLeft}</span><span>${d.bottomRight}</span></div>`; }
 function renderProjects(){const d=t();if(activeProject!==null){const p=d.projects[activeProject];$('#projects').innerHTML=`<div class="detail"><button class="back" type="button" data-back>${d.back}</button><header class="detail-header"><div class="section-top"><span class="index">0${activeProject+1} / CASE STUDY</span></div><h1 id="projects-title">${escapeHTML(p.title)}</h1><p>${escapeHTML(p.summary)}</p><div class="detail-metric">${escapeHTML(p.metric)}</div>${tags(p.tags)}${activeProject===2?`<div class="actions"><a class="button" href="${repo}" ${external}>${d.repo}</a></div>`:''}</header><div class="diagram-label">${d.architecture}</div><div class="diagram" aria-label="${d.architecture}">${p.nodes.map((x,i)=>`<div class="diagram-node"><span>0${i+1} ${i<3?'→':''}</span>${escapeHTML(x)}</div>`).join('')}</div><div class="block-label">${d.anatomy}</div><div class="anatomy">${p.sections.map((x,i)=>`<section class="anatomy-row"><span class="letter">${'ABCDE'[i]} /</span><h3>${d.anatomyNames[i]}</h3><p>${escapeHTML(x)}</p></section>`).join('')}</div></div>`;return;}
 $('#projects').innerHTML=`<div class="page">${topLine('02',d.labels[1])}<div class="page-heading"><h1 id="projects-title">${d.projectTitle}</h1><p class="page-intro">${d.projectIntro}</p></div><div class="project-grid">${d.projects.map((p,i)=>`<button class="project-card" type="button" data-project="${i}" aria-label="${d.open}: ${escapeHTML(p.title)}"><span class="card-top"><span>0${i+1} / CASE STUDY</span><span aria-hidden="true">→</span></span><h2>${escapeHTML(p.title)}</h2><p>${escapeHTML(p.summary)}</p><span class="card-metric">${escapeHTML(p.metric)}</span>${tags(p.tags)}</button>`).join('')}</div></div>`;}
 function renderExperience(){const d=t();const items=x=>x.map(row=>`<div class="info-item"><strong>${escapeHTML(row[0])}</strong>${escapeHTML(row[1])}</div>`).join('');const opened=$$('#experience details').map(x=>x.open);$('#experience').innerHTML=`<div class="page">${topLine('03',d.labels[2])}<div class="page-heading"><h1 id="experience-title">${d.experienceTitle}</h1><p class="page-intro">${d.experienceIntro}</p></div><div class="experience-list">${d.jobs.map((j,i)=>`<details ${opened.length?(opened[i]?'open':''):(i===0?'open':'')}><summary><span class="exp-index">0${i+1}</span><span><span class="exp-title">${escapeHTML(j.title)} — ${escapeHTML(j.company)}</span><span class="exp-meta">${escapeHTML(j.meta)}</span></span><span class="plus" aria-hidden="true">+</span></summary><div class="exp-content"><ul>${j.bullets.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul></div></details>`).join('')}</div><div class="info-grid"><section><h2>${d.education}</h2>${items(d.educationItems)}</section><section><h2>${d.stack}</h2>${items(d.stackItems)}</section></div></div>`;}
