@@ -16,7 +16,7 @@
 /* Buttons */
 .button:not(.primary):not(.link),.back,.button[data-copy]{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:43px;padding:0 16px;background:#f6f5f0;color:var(--text);border:1px solid #cfccc2;border-bottom-width:2px;border-radius:6px;transition:transform 200ms cubic-bezier(.22,1,.36,1),border-color 200ms cubic-bezier(.22,1,.36,1),color 200ms cubic-bezier(.22,1,.36,1)}
 [data-theme=dark] .button:not(.primary):not(.link),[data-theme=dark] .back,[data-theme=dark] .button[data-copy]{background:#161d29;border-color:#2a3444;color:var(--text)}
-.button.primary:not([data-copy]){background:var(--text);color:var(--inverted-text);border-color:var(--text);transition:transform 200ms cubic-bezier(.22,1,.36,1),border-color 200ms cubic-bezier(.22,1,.36,1),color 200ms cubic-bezier(.22,1,.36,1)}
+.button.primary:not([data-copy]){background:var(--text);color:var(--inverted-text);border-color:var(--text);border-radius:6px;transition:transform 200ms cubic-bezier(.22,1,.36,1),border-color 200ms cubic-bezier(.22,1,.36,1),color 200ms cubic-bezier(.22,1,.36,1)}
 .button.primary:not([data-copy]):active{transform:scale(.98)}
 .button:not(.primary):not(.link):active,.back:active,.button[data-copy]:active{transform:translateY(1px)}
 .button.link{min-height:43px;padding:0 12px;border:1px solid transparent;border-radius:6px;background:transparent;transition:transform 200ms cubic-bezier(.22,1,.36,1),border-color 200ms cubic-bezier(.22,1,.36,1),color 200ms cubic-bezier(.22,1,.36,1)}
